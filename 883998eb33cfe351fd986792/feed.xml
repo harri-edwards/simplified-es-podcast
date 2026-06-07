@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Spanish Listening Practice</title>
+    <link>https://harri-edwards.github.io/simplified-es-podcast/883998eb33cfe351fd986792/</link>
+    <atom:link href="https://harri-edwards.github.io/simplified-es-podcast/883998eb33cfe351fd986792/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>es-ES</language>
+    <description>Podcasts re-expressed as simplified Castilian Spanish at a chosen CEFR level, with a vocab glossary. Each episode is offered at multiple levels (A2, B1, ...).</description>
+    <itunes:author>Simplified Podcast</itunes:author>
+    <itunes:summary>Podcasts re-expressed as simplified Castilian Spanish at a chosen CEFR level, with a vocab glossary. Each episode is offered at multiple levels (A2, B1, ...).</itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:category text="Education"/>
+    
+    <item>
+      <title>The Great Billionaire Migration — B1</title>
+      <description>Simplified Castilian Spanish listening practice at CEFR level B1. Por favor, recibid a vuestros presentadores, Ed Elson y Scott Galloway. —¿Qué tal estamos? —Muy bien, muy bien. Es un placer estar aquí. ¿Tú qué tal, Scott? —Muy bien, Ed. ¿Y tú? —Muy bien también. Otra vez yo. —Ed, no sé si lo sabías, pero ¿sabes quién es residente de Florida?…</description>
+      <itunes:summary>Simplified Castilian Spanish listening practice at CEFR level B1. Por favor, recibid a vuestros presentadores, Ed Elson y Scott Galloway. —¿Qué tal estamos? —Muy bien, muy bien. Es un placer estar aquí. ¿Tú qué tal, Scott? —Muy bien, Ed. ¿Y tú? —Muy bien también. Otra vez yo. —Ed, no sé si lo sabías, pero ¿sabes quién es residente de Florida?…</itunes:summary>
+      <enclosure url="https://harri-edwards.github.io/simplified-es-podcast/883998eb33cfe351fd986792/episodes/the-great-billionaire-migration-b1.mp3" length="46396021" type="audio/mpeg"/>
+      <guid isPermaLink="false">https://harri-edwards.github.io/simplified-es-podcast/883998eb33cfe351fd986792/episodes/the-great-billionaire-migration-b1.mp3</guid>
+      <pubDate>Sun, 07 Jun 2026 21:13:23 +0000</pubDate>
+      <itunes:duration>48:19</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>The Great Billionaire Migration — A2</title>
+      <description>Simplified Castilian Spanish listening practice at CEFR level A2. Por favor, recibid a los presentadores, Ed Elson y Scott Galloway. ¿Cómo estamos? ¡Uy! Muy bien, muy bien. Es un placer estar aquí. ¿Cómo estás, Scott? Muy bien, Ed. ¿Y tú? Yo también muy bien. Otra vez yo. Ed, no sé si sabes esto, pero ¿sabes quién vive en Florida? Creo que sí.…</description>
+      <itunes:summary>Simplified Castilian Spanish listening practice at CEFR level A2. Por favor, recibid a los presentadores, Ed Elson y Scott Galloway. ¿Cómo estamos? ¡Uy! Muy bien, muy bien. Es un placer estar aquí. ¿Cómo estás, Scott? Muy bien, Ed. ¿Y tú? Yo también muy bien. Otra vez yo. Ed, no sé si sabes esto, pero ¿sabes quién vive en Florida? Creo que sí.…</itunes:summary>
+      <enclosure url="https://harri-edwards.github.io/simplified-es-podcast/883998eb33cfe351fd986792/episodes/the-great-billionaire-migration-a2.mp3" length="44517712" type="audio/mpeg"/>
+      <guid isPermaLink="false">https://harri-edwards.github.io/simplified-es-podcast/883998eb33cfe351fd986792/episodes/the-great-billionaire-migration-a2.mp3</guid>
+      <pubDate>Sun, 07 Jun 2026 21:13:23 +0000</pubDate>
+      <itunes:duration>46:22</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
