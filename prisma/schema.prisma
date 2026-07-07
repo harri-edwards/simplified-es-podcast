@@ -1,0 +1,101 @@
+// Face Angle Control — data model
+// Score (hit-rate per club per level) is NOT stored; it is derived from Shot
+// rows by comparing calledBucket against the bucket implied by actualDegrees.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // Local dev uses SQLite for zero setup. For production, switch this to
+  // `provider = "postgresql"` and point DATABASE_URL at your Postgres.
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Auth.js (NextAuth) models
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String            @id @default(cuid())
+  name          String?
+  email         String?           @unique
+  emailVerified DateTime?
+  image         String?
+  accounts      Account[]
+  sessions      Session[]
+  practices     PracticeSession[]
+  createdAt     DateTime          @default(now())
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ---------------------------------------------------------------------------
+// Practice domain
+// ---------------------------------------------------------------------------
+
+model PracticeSession {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  bag          String   // JSON-encoded array of club ids, e.g. ["7i","PW","Dr"]
+  shotsPerClub Int
+  level        Int      // 1 = sign, 2 = 3-bucket, 3 = 5-bucket
+  notes        String?
+  cueTag       String?
+
+  createdAt    DateTime @default(now())
+
+  shots        Shot[]
+
+  @@index([userId, createdAt])
+}
+
+model Shot {
+  id            String          @id @default(cuid())
+  sessionId     String
+  session       PracticeSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  club          String
+  calledBucket  String          // bucket key that was called for this shot
+  actualDegrees Float           // raw face angle logged (negative = closed)
+  passIndex     Int             // which round-robin pass (0-based)
+  orderIndex    Int             // absolute order within the session (0-based)
+
+  @@index([sessionId, orderIndex])
+}

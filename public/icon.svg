@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Face Angle">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22a05a"/>
+      <stop offset="1" stop-color="#14663a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- protractor arc -->
+  <path d="M 116 336 A 140 140 0 0 1 396 336" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="20" stroke-linecap="round"/>
+  <!-- tick marks -->
+  <g stroke="#ffffff" stroke-opacity="0.55" stroke-width="10" stroke-linecap="round">
+    <line x1="256" y1="196" x2="256" y2="222"/>
+    <line x1="168" y1="232" x2="186" y2="252"/>
+    <line x1="344" y1="232" x2="326" y2="252"/>
+  </g>
+  <!-- pointer showing an open face angle -->
+  <g transform="rotate(24 256 336)">
+    <line x1="256" y1="336" x2="256" y2="176" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+  </g>
+  <!-- hub -->
+  <circle cx="256" cy="336" r="30" fill="#ffffff"/>
+  <circle cx="256" cy="336" r="13" fill="#14663a"/>
+</svg>

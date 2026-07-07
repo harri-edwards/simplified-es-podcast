@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens. Mobile-first. Light + dark via prefers-color-scheme, with a
+   golf-green accent and high-contrast hit/miss colours that read at arm's
+   length in a sim bay.
+--------------------------------------------------------------------------- */
+:root {
+  --bg: #f4f6f4;
+  --surface: #ffffff;
+  --surface-2: #ecefec;
+  --border: #dde2dd;
+  --text: #10231a;
+  --text-dim: #5a6b60;
+  --accent: #1f8a4c;
+  --accent-strong: #14663a;
+  --accent-ink: #ffffff;
+  --hit: #16a34a;
+  --hit-bg: #dcfce7;
+  --miss: #9aa5a0;
+  --miss-bg: #eef1ef;
+  --closed: #d97706;
+  --square: #2563eb;
+  --open: #0d9488;
+  --danger: #dc2626;
+  --shadow: 0 1px 2px rgba(16, 35, 26, 0.06), 0 8px 24px rgba(16, 35, 26, 0.08);
+  --radius: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b120e;
+    --surface: #14201a;
+    --surface-2: #1c2a22;
+    --border: #263a30;
+    --text: #e8f1eb;
+    --text-dim: #94a89c;
+    --accent: #35c777;
+    --accent-strong: #2aa763;
+    --accent-ink: #052012;
+    --hit: #34d17f;
+    --hit-bg: #123626;
+    --miss: #4b5a52;
+    --miss-bg: #1a251f;
+    --closed: #f0a13a;
+    --square: #5b9bff;
+    --open: #2dd4bf;
+    --danger: #f87171;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-dim: var(--text-dim);
+  --color-accent: var(--accent);
+  --color-hit: var(--hit);
+  --color-miss: var(--miss);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  /* Never require pinch-zoom to read anything; keep font stable. */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  min-height: 100dvh;
+  overscroll-behavior-y: none;
+  /* respect iOS safe areas for the bottom nav / home indicator */
+}
+
+/* No horizontal scrolling, ever. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---- reusable primitives -------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 14px;
+  font-weight: 650;
+  border: 1px solid transparent;
+  transition: transform 0.06s ease, background 0.15s ease, opacity 0.15s ease;
+  user-select: none;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-primary:active {
+  background: var(--accent-strong);
+}
+.btn-ghost {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-lg {
+  min-height: 64px;
+  font-size: 1.15rem;
+  padding: 0 1.25rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.06s ease;
+}
+.chip:active {
+  transform: scale(0.97);
+}
+.chip[data-on="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+.safe-top {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+/* app content column, phone-first */
+.shell {
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@keyframes flashHit {
+  0% { background: var(--hit-bg); }
+  100% { background: transparent; }
+}
+@keyframes flashMiss {
+  0% { background: var(--miss-bg); }
+  100% { background: transparent; }
+}
+.flash-hit { animation: flashHit 0.5s ease-out; }
+.flash-miss { animation: flashMiss 0.5s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .chip:active { transform: none; }
+  .flash-hit, .flash-miss { animation: none; }
+}
